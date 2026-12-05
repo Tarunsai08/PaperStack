@@ -736,8 +736,8 @@
    "prerequisites": [
     "paper-alexnet"
    ],
-   "status": "planned",
-   "written_by": null,
+   "status": "written",
+   "written_by": "gemini-gemini-flash-latest",
    "paper_url": "https://arxiv.org/abs/1409.1556",
    "arxiv_id": "1409.1556",
    "brief": {

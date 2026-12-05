@@ -1,7 +1,7 @@
 {
- "content_version": "8bee2cf185eeefa5",
- "generated_at": "2026-11-17",
- "count": 599,
+ "content_version": "66a07e740e290c05",
+ "generated_at": "2026-12-05",
+ "count": 601,
  "subjects": [
   {
    "id": "ml",
@@ -3351,6 +3351,100 @@
    "hash": "88b899039e12",
    "word_count": 2863,
    "excerpt": "When an image classifier looks at a photograph of a BMW, it knows the picture contains a car. But does it think the BMW looks more like a garbage truck or a carrot? A standard training label tells the network none of this. The label stamps a rigid 1 on car and 0 on everything else, treating every…"
+  },
+  {
+   "id": "paper-vgg",
+   "kind": "paper",
+   "subject": "ml",
+   "slug": "vgg",
+   "title": "Why Stacking Tiny Filters Crushed Massive Convolutions",
+   "subtitle": "How Oxford's 3x3 filter towers proved that architectural simplicity and raw depth win the vision race",
+   "track": "deep-learning",
+   "track_order": 17,
+   "prerequisites": [
+    "paper-alexnet"
+   ],
+   "difficulty": "intermediate",
+   "read_minutes": 12,
+   "topics": [
+    "computer-vision",
+    "cnn",
+    "image-classification",
+    "neural-network-architecture"
+   ],
+   "paper_title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+   "authors": [
+    "Karen Simonyan",
+    "Andrew Zisserman"
+   ],
+   "year": 2014,
+   "venue": "ICLR",
+   "paper_url": "https://arxiv.org/abs/1409.1556",
+   "glossary": [
+    {
+     "term": "Receptive field",
+     "definition": "The spatial region of the input image that directly influences the activation of a specific neuron in a downstream layer."
+    },
+    {
+     "term": "1x1 convolution",
+     "definition": "A convolution across channels with no spatial footprint, performing a channel-wise linear combination followed by a non-linear activation."
+    },
+    {
+     "term": "Scale jittering",
+     "definition": "A training augmentation where each image is randomly resized to a variable scale before cropping, teaching the network to recognize objects across sizes."
+    },
+    {
+     "term": "Dense evaluation",
+     "definition": "Converting fully connected layers into convolutional filters to evaluate an entire uncropped image of arbitrary dimensions in a single forward pass."
+    },
+    {
+     "term": "Local Response Normalization",
+     "definition": "A channel-wise brightness normalization layer used in AlexNet that Simonyan and Zisserman showed adds computational cost without improving accuracy."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why did VGG replace a single 7x7 convolution with three stacked 3x3 convolutions?",
+     "options": [
+      "To increase spatial resolution of feature maps",
+      "To achieve the same receptive field with fewer parameters and three non-linearities instead of one",
+      "To eliminate backpropagation through intermediate layers",
+      "To reduce GPU memory transfer overhead"
+     ],
+     "answer": 1,
+     "explain": "Three 3x3 convolutions span a 7x7 receptive field while using 27*C^2 parameters instead of 49*C^2, adding two extra ReLU functions along the way."
+    },
+    {
+     "q": "What did the authors discover when testing Local Response Normalization (LRN) on Network A?",
+     "options": [
+      "It was required for networks deeper than 16 layers",
+      "It cut training time in half",
+      "It did not improve accuracy and only increased memory and compute costs",
+      "It prevented dying ReLUs in the classification head"
+     ],
+     "answer": 2,
+     "explain": "Model A-LRN achieved 29.7% top-1 error versus 29.6% without LRN. Because it yielded no gain, the authors omitted it from all deeper configurations."
+    },
+    {
+     "q": "Where were most of VGG-16's 138 million parameters concentrated?",
+     "options": [
+      "In the first 3x3 convolutional layer",
+      "Evenly distributed across all five pooling blocks",
+      "In the dense fully connected layers at the tail of the network",
+      "Inside the scale jittering image preprocessor"
+     ],
+     "answer": 2,
+     "explain": "The transition from the final convolutional feature map (7x7x512) into the first dense layer (FC-4096) alone contains over 100 million weights."
+    }
+   ],
+   "cover_seed": "vgg",
+   "generated_by": "gemini-gemini-flash-latest",
+   "generated_at": "2026-12-05",
+   "importance_score": 0.94,
+   "path": "papers/vgg.md",
+   "hash": "67785af24f30",
+   "word_count": 2533,
+   "excerpt": "In 2012, AlexNet conquered computer vision with brute force. It peered through massive 11 \\times 11 convolutional filters, swapped to 5 \\times 5 windows, and bolted together an assortment of pooling schemes and normalization layers. For two years, researchers scrambled to invent increasingly…"
   },
   {
    "id": "paper-lstm",
@@ -40873,6 +40967,97 @@
    "hash": "281891d1127a",
    "word_count": 1136,
    "excerpt": "A search engine crawls billions of pages and finds that many are almost copies of each other: the same news story syndicated across hundreds of sites, product pages differing only in a header, mirrored documentation. Showing ten copies of one article in the results is useless. But comparing every…"
+  },
+  {
+   "id": "famous-algos-lsh",
+   "kind": "concept",
+   "subject": "famous-algos",
+   "slug": "lsh",
+   "title": "The Hash Function Designed to Collide",
+   "subtitle": "How locality-sensitive hashing turns an impossible all-pairs search into sub-linear lookup",
+   "track": "fa-sketches",
+   "track_order": 7,
+   "priority": "P1",
+   "prerequisites": [
+    "famous-algos-minhash"
+   ],
+   "difficulty": "intermediate",
+   "read_minutes": 9,
+   "topics": [
+    "hashing",
+    "nearest-neighbors",
+    "sketches",
+    "search"
+   ],
+   "glossary": [
+    {
+     "term": "Locality-Sensitive Hashing",
+     "definition": "An algorithmic family of hash functions where the probability of collision is proportional to the similarity of the inputs."
+    },
+    {
+     "term": "Banding",
+     "definition": "The technique of splitting signature vectors into groups of rows to combine AND and OR conditions."
+    },
+    {
+     "term": "S-curve",
+     "definition": "The step-shaped curve showing how collision probability changes sharply around a chosen similarity threshold."
+    },
+    {
+     "term": "Candidate pair",
+     "definition": "Two items that collide in at least one hash bucket and are flagged for exact verification."
+    },
+    {
+     "term": "False positive",
+     "definition": "Two dissimilar items that collide by pure chance, requiring an unnecessary distance calculation."
+    },
+    {
+     "term": "False negative",
+     "definition": "Two genuinely similar items that fail to collide in every bucket and are missed."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "If you increase the rows per band r while keeping bands b constant, what happens?",
+     "options": [
+      "Recall drops and precision rises because items must match more rows to collide",
+      "Recall rises and precision drops because items collide more easily",
+      "Both precision and recall rise together",
+      "The collision probability never changes"
+     ],
+     "answer": 0,
+     "explain": "More rows in a band act as a stricter AND condition, requiring items to match across more coordinates before colliding."
+    },
+    {
+     "q": "Why cannot standard cryptographic hashes like SHA-256 work for LSH?",
+     "options": [
+      "They are restricted to 256 bits",
+      "Their avalanche effect scatters even nearly identical inputs to completely different digests",
+      "They cannot hash string inputs",
+      "They only run on GPU hardware"
+     ],
+     "answer": 1,
+     "explain": "Cryptographic hash functions deliberately maximize chaos: changing one bit changes about half the output bits."
+    },
+    {
+     "q": "In the banding equation 1 - (1 - s^r)^b, what does (1/b)^(1/r) approximate?",
+     "options": [
+      "The total memory required in bytes",
+      "The maximum false positive rate",
+      "The similarity threshold s where collision probability is roughly 0.5",
+      "The number of hash buckets needed"
+     ],
+     "answer": 2,
+     "explain": "The term (1/b)^(1/r) marks the inflection point of the S-curve, where the collision probability reaches 50 percent."
+    }
+   ],
+   "cover_seed": "lsh",
+   "generated_by": "gemini-gemini-flash-latest",
+   "generated_at": "2026-12-05",
+   "importance_score": 0.88,
+   "path": "famous-algos/lsh.md",
+   "hash": "e577ba6f6219",
+   "word_count": 1978,
+   "excerpt": "Every standard hash function treats collisions as an existential threat. Flip a single character in a gigabyte file, and cryptographic hashing flings the output digest to the opposite end of the universe. Now imagine indexing 10 billion web pages to find mirrored duplicates. Checking every pair…"
   },
   {
    "id": "famous-algos-consistent-hashing",
