@@ -1,7 +1,7 @@
 {
- "content_version": "66a07e740e290c05",
- "generated_at": "2026-12-05",
- "count": 601,
+ "content_version": "8c00a3125dc5fc77",
+ "generated_at": "2026-12-06",
+ "count": 602,
  "subjects": [
   {
    "id": "ml",
@@ -3445,6 +3445,106 @@
    "hash": "67785af24f30",
    "word_count": 2533,
    "excerpt": "In 2012, AlexNet conquered computer vision with brute force. It peered through massive 11 \\times 11 convolutional filters, swapped to 5 \\times 5 windows, and bolted together an assortment of pooling schemes and normalization layers. For two years, researchers scrambled to invent increasingly…"
+  },
+  {
+   "id": "paper-faster-r-cnn",
+   "kind": "paper",
+   "subject": "ml",
+   "slug": "faster-r-cnn",
+   "title": "The Scout That Made Object Detection Fast",
+   "subtitle": "How sharing convolutional features with a region proposal scout broke the real-time vision barrier.",
+   "track": "deep-learning",
+   "track_order": 18,
+   "prerequisites": [
+    "paper-alexnet"
+   ],
+   "difficulty": "intermediate",
+   "read_minutes": 12,
+   "topics": [
+    "computer-vision",
+    "object-detection",
+    "convolutional-networks",
+    "r-cnn"
+   ],
+   "paper_title": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks",
+   "authors": [
+    "Shaoqing Ren",
+    "Kaiming He",
+    "Ross Girshick",
+    "Jian Sun"
+   ],
+   "year": 2015,
+   "venue": "NeurIPS",
+   "paper_url": "https://arxiv.org/abs/1506.01497",
+   "glossary": [
+    {
+     "term": "RPN (Region Proposal Network)",
+     "definition": "A lightweight fully convolutional network that simultaneously predicts candidate bounding box coordinates and objectness scores at every grid location."
+    },
+    {
+     "term": "Anchor Box",
+     "definition": "A predefined reference rectangle with a specific scale and aspect ratio placed at each spatial position on the convolutional feature map."
+    },
+    {
+     "term": "Objectness",
+     "definition": "A binary score measuring whether a candidate bounding box contains a foreground object belonging to any category versus background."
+    },
+    {
+     "term": "RoI Pooling (Region of Interest Pooling)",
+     "definition": "A layer that extracts a fixed-size feature vector from an arbitrarily sized region of a convolutional feature map by sectioning it into a grid and max-pooling each section."
+    },
+    {
+     "term": "Two-Stage Detector",
+     "definition": "An object detection architecture that first proposes candidate regions (Stage 1) and then classifies and refines those regions (Stage 2)."
+    },
+    {
+     "term": "Non-Maximum Suppression (NMS)",
+     "definition": "A post-processing algorithm that eliminates overlapping candidate boxes that describe the same object by retaining only the highest-scoring box and discarding neighbors with IoU above a threshold."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "What was the primary computational bottleneck that Faster R-CNN solved compared to Fast R-CNN?",
+     "options": [
+      "Computing the final classification softmax over hundreds of classes on the GPU",
+      "Generating region proposals using CPU-based heuristics like Selective Search",
+      "Training the backbone convolutional feature extractor with backpropagation",
+      "Applying RoI pooling to feature patches of varying dimensions"
+     ],
+     "answer": 1,
+     "explain": "Fast R-CNN ran its deep classifier in milliseconds on a GPU, but had to wait roughly two seconds per image for Selective Search on the CPU to guess candidate regions."
+    },
+    {
+     "q": "How do anchor boxes allow Faster R-CNN to detect objects of multiple scales and aspect ratios without creating an image pyramid?",
+     "options": [
+      "They resize the input image to nine different resolutions before passing it through the backbone",
+      "They run nine separate convolutional filters of varying kernel sizes across the image",
+      "They evaluate multiple fixed reference shapes at each feature grid position using fixed-size filters",
+      "They iteratively scale the convolutional feature map down using progressive pooling layers"
+     ],
+     "answer": 2,
+     "explain": "Instead of resizing images or filters, the network predicts offsets relative to k predefined reference rectangles (anchors) directly from a single feature map."
+    },
+    {
+     "q": "During RPN training, which anchor boxes contribute to the bounding box regression loss?",
+     "options": [
+      "All 256 randomly sampled anchors in the mini-batch",
+      "Only anchors labeled as positive (having high overlap with a ground-truth object)",
+      "Only anchors labeled as negative (background regions)",
+      "Anchors that fall partially outside the image boundaries"
+     ],
+     "answer": 1,
+     "explain": "Regression loss only applies to positive anchors because there is no ground-truth box to align against for background patches."
+    }
+   ],
+   "cover_seed": "faster-r-cnn",
+   "generated_by": "gemini-gemini-flash-latest",
+   "generated_at": "2026-12-06",
+   "importance_score": 0.95,
+   "path": "papers/faster-r-cnn.md",
+   "hash": "bfc0a02c65b4",
+   "word_count": 2701,
+   "excerpt": "In 2015, convolutional networks could inspect an image patch and identify a dog or a bicycle in a handful of milliseconds. Yet if you gave that same network a full photograph and asked it to locate every object inside, the system ground to a near halt. The slowdown was not the fault of the deep…"
   },
   {
    "id": "paper-lstm",

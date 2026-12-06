@@ -13,11 +13,11 @@ Read `HANDOFF.md` first if you are picking this project up.
 | cp | 117 | 0 | 0 | 117 | 29/29 |
 | famous-algos | 42 | 0 | 49 | 91 | 32/32 |
 | system-design | 119 | 0 | 0 | 119 | 60/60 |
-| ml | 86 | 0 | 33 | 119 | 0/0 |
+| ml | 87 | 0 | 32 | 119 | 0/0 |
 | cs-core | 79 | 0 | 0 | 79 | 47/47 |
-| **All** | **601** | **0** | **82** | **683** | |
+| **All** | **602** | **0** | **81** | **683** | |
 
-Pipeline-generated articles not yet reviewed (see `REVIEW_LOG.md`): **6**
+Pipeline-generated articles not yet reviewed (see `REVIEW_LOG.md`): **7**
 
 ## Next to write
 
@@ -50,7 +50,6 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 
 ### ml
 
-- [ ] `paper-faster-r-cnn` (P2, paper, deep-learning): Faster R-CNN: Towards Real-Time Object Detection
 - [ ] `paper-yolo` (P2, paper, deep-learning): You Only Look Once: Unified, Real-Time Object Detection
 - [ ] `paper-segment-anything` (P2, paper, deep-learning): Segment Anything
 - [ ] `paper-classifier-free-guidance` (P2, paper, generative): Classifier-Free Diffusion Guidance
@@ -60,6 +59,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 - [ ] `paper-alphazero` (P2, paper, reinforcement): Mastering Chess and Shogi by Self-Play with a General RL Algorithm
 - [ ] `paper-t5` (P2, paper, transformers-llms): T5: Exploring the Limits of Transfer Learning
 - [ ] `paper-roberta` (P2, paper, transformers-llms): RoBERTa: A Robustly Optimized BERT Pretraining Approach
+- [ ] `paper-mixture-of-experts` (P2, paper, transformers-llms): Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer
 
 ### cs-core
 
@@ -523,7 +523,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 
 </details>
 
-<details><summary>ml: 86 written</summary>
+<details><summary>ml: 87 written</summary>
 
 - [x] `paper-megatron-lm` When One GPU Is Not Enough
 - [x] `paper-flashattention` Faster Attention by Doing More Maths
@@ -546,6 +546,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 - [x] `paper-layer-normalization` Layer Normalization
 - [x] `paper-knowledge-distillation` Distilling the Knowledge in a Neural Network
 - [x] `paper-vgg` Very Deep Convolutional Networks for Large-Scale Image Recognition
+- [x] `paper-faster-r-cnn` Faster R-CNN: Towards Real-Time Object Detection
 - [x] `paper-turing-test` Can Machines Think? Turing's Brilliant Dodge
 - [x] `paper-perceptron` The Machine That Learned From Its Mistakes
 - [x] `paper-backpropagation` Four Pages That Woke Up Neural Networks
