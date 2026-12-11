@@ -11,13 +11,13 @@ Read `HANDOFF.md` first if you are picking this project up.
 |---|---|---|---|---|---|
 | dsa | 158 | 0 | 0 | 158 | 74/74 |
 | cp | 117 | 0 | 0 | 117 | 29/29 |
-| famous-algos | 42 | 0 | 49 | 91 | 32/32 |
+| famous-algos | 43 | 0 | 48 | 91 | 32/32 |
 | system-design | 119 | 0 | 0 | 119 | 60/60 |
 | ml | 87 | 0 | 32 | 119 | 0/0 |
 | cs-core | 79 | 0 | 0 | 79 | 47/47 |
-| **All** | **602** | **0** | **81** | **683** | |
+| **All** | **603** | **0** | **80** | **683** | |
 
-Pipeline-generated articles not yet reviewed (see `REVIEW_LOG.md`): **7**
+Pipeline-generated articles not yet reviewed (see `REVIEW_LOG.md`): **8**
 
 ## Next to write
 
@@ -33,7 +33,6 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 
 ### famous-algos
 
-- [ ] `famous-algos-paxos` (P1, concept, fa-distributed): Paxos: The Original Consensus Algorithm
 - [ ] `famous-algos-crdts` (P1, concept, fa-distributed): CRDTs: Data Types That Merge Themselves
 - [ ] `famous-algos-leader-election-leases` (P1, concept, fa-distributed): Leases and Fencing Tokens: Safe Leadership
 - [ ] `famous-algos-sliding-window-limits` (P1, concept, fa-networking): Sliding Window Rate Limiting: Logs and Counters
@@ -43,6 +42,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 - [ ] `famous-algos-rope-piece-table` (P1, concept, fa-storage): How Text Editors Store Your File: Ropes, Gap Buffers and Piece Tables
 - [ ] `famous-algos-copy-on-write` (P1, concept, fa-storage): Copy-on-Write: Sharing Until Someone Changes Something
 - [ ] `famous-algos-jpeg-dct` (P1, concept, fa-coding): JPEG: Throwing Away What Your Eyes Ignore
+- [ ] `famous-algos-hmac` (P1, concept, fa-crypto): HMAC: Proving a Message Came From Someone With the Key
 
 ### system-design
 
@@ -352,7 +352,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 
 </details>
 
-<details><summary>famous-algos: 42 written</summary>
+<details><summary>famous-algos: 43 written</summary>
 
 - [x] `famous-algos-bloom-filter` Bloom Filters: Saying No Without Looking
 - [x] `famous-algos-counting-bloom-cuckoo` Deletable Filters: Counting Bloom and Cuckoo Filters
@@ -368,6 +368,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 - [x] `famous-algos-swim-failure-detection` SWIM: Detecting Dead Machines Politely
 - [x] `famous-algos-merkle-trees` Merkle Trees: Proving Data Is Intact With One Hash
 - [x] `famous-algos-raft` Raft: Consensus You Can Actually Understand
+- [x] `famous-algos-paxos` Paxos: The Original Consensus Algorithm
 - [x] `famous-algos-tcp-congestion-control` TCP Congestion Control: How the Internet Avoids Gridlock
 - [x] `famous-algos-token-bucket` Token Bucket: Rate Limiting With Room for Bursts
 - [x] `famous-algos-exponential-backoff` Exponential Backoff With Jitter: Retrying Without a Stampede

@@ -1,7 +1,7 @@
 {
- "content_version": "8c00a3125dc5fc77",
- "generated_at": "2026-12-06",
- "count": 602,
+ "content_version": "6058dd72a7988ef8",
+ "generated_at": "2026-12-11",
+ "count": 603,
  "subjects": [
   {
    "id": "ml",
@@ -41777,6 +41777,105 @@
    "hash": "de1bbea6b680",
    "word_count": 1368,
    "excerpt": "Kubernetes stores everything it knows about your cluster, every pod, every config, every secret, in etcd. If etcd's servers ever disagreed about what is stored, your cluster would start doing contradictory things. Yet those servers crash, reboot and lose network links all the time. They stay in…"
+  },
+  {
+   "id": "famous-algos-paxos",
+   "kind": "concept",
+   "subject": "famous-algos",
+   "slug": "paxos",
+   "title": "The Algorithm That Teaches Untrusting Computers to Agree",
+   "subtitle": "How Paxos turns unreliable networks and competing servers into rock-solid consensus",
+   "track": "fa-distributed",
+   "track_order": 11,
+   "priority": "P1",
+   "prerequisites": [
+    "famous-algos-raft"
+   ],
+   "difficulty": "intermediate",
+   "read_minutes": 9,
+   "topics": [
+    "distributed systems",
+    "consensus",
+    "paxos",
+    "fault tolerance"
+   ],
+   "glossary": [
+    {
+     "term": "Proposer",
+     "definition": "A node that advocates for a client value by attempting to get acceptors to agree on it."
+    },
+    {
+     "term": "Acceptor",
+     "definition": "A node that acts as the memory and voter of the protocol, granting promises and accepting proposals."
+    },
+    {
+     "term": "Learner",
+     "definition": "A node that observes when a majority of acceptors have accepted a proposal to execute the agreed decision."
+    },
+    {
+     "term": "Quorum",
+     "definition": "A strict majority of nodes required to validate any phase of the protocol."
+    },
+    {
+     "term": "Proposal Number",
+     "definition": "A globally unique, monotonically increasing number that establishes priority between competing proposals."
+    },
+    {
+     "term": "Prepare Phase",
+     "definition": "Phase 1 of Paxos, where a proposer seeks a promise from a quorum to ignore older proposals and learns of any previously accepted values."
+    },
+    {
+     "term": "Accept Phase",
+     "definition": "Phase 2 of Paxos, where a proposer asks a quorum of acceptors to commit to a specific value."
+    },
+    {
+     "term": "Livelock",
+     "definition": "A scenario where two or more proposers repeatedly leapfrog each other's proposal numbers without either reaching a final decision."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why does a proposer in Phase 1 adopt the value of the highest proposal number returned by acceptors instead of proposing its own value?",
+     "options": [
+      "To minimize network latency by reusing an already-transmitted value",
+      "Because an earlier value may have already achieved quorum, and overwriting it would violate safety",
+      "Because acceptors automatically crash if forced to change values",
+      "To elect the node with the highest proposal number as a permanent leader"
+     ],
+     "answer": 1,
+     "explain": "If an earlier proposal reached a quorum, adopting the value with the highest accepted proposal number guarantees that the chosen value is never overwritten."
+    },
+    {
+     "q": "What is the minimum number of acceptors needed to tolerate the crash failure of any 2 nodes while maintaining consensus?",
+     "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "answer": 2,
+     "explain": "To tolerate f failures, a cluster needs 2f + 1 nodes. For f = 2, you need 2(2) + 1 = 5 nodes so that any majority of 3 nodes still overlaps with every other majority."
+    },
+    {
+     "q": "What happens if an acceptor receives an Accept(n, v) request where n is smaller than a proposal number it already promised to in a Prepare request?",
+     "options": [
+      "It accepts the value anyway because Phase 2 overrides Phase 1",
+      "It updates its promise counter down to n and accepts v",
+      "It rejects or ignores the request, enforcing its earlier promise",
+      "It shuts down to prevent state corruption"
+     ],
+     "answer": 2,
+     "explain": "Acceptors must honour their promises. If they promised to ignore proposals numbered below a certain threshold, they must reject any Accept request below that threshold."
+    }
+   ],
+   "cover_seed": "paxos",
+   "generated_by": "gemini-gemini-flash-latest",
+   "generated_at": "2026-12-11",
+   "importance_score": 0.95,
+   "path": "famous-algos/paxos.md",
+   "hash": "028834fd37c7",
+   "word_count": 1999,
+   "excerpt": "In 1990, computer scientist Leslie Lamport submitted a paper describing distributed consensus disguised as an archaeological report on an ancient parliament on the Greek island of Paxos. Referees thought it was an elaborate joke and asked him to strip the fiction. Lamport refused, and the…"
   },
   {
    "id": "famous-algos-tcp-congestion-control",
