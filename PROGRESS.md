@@ -11,13 +11,13 @@ Read `HANDOFF.md` first if you are picking this project up.
 |---|---|---|---|---|---|
 | dsa | 158 | 0 | 0 | 158 | 74/74 |
 | cp | 117 | 0 | 0 | 117 | 29/29 |
-| famous-algos | 43 | 0 | 48 | 91 | 32/32 |
+| famous-algos | 44 | 0 | 47 | 91 | 32/32 |
 | system-design | 119 | 0 | 0 | 119 | 60/60 |
-| ml | 87 | 0 | 32 | 119 | 0/0 |
+| ml | 87 | 1 | 31 | 119 | 0/0 |
 | cs-core | 79 | 0 | 0 | 79 | 47/47 |
-| **All** | **603** | **0** | **80** | **683** | |
+| **All** | **604** | **1** | **78** | **683** | |
 
-Pipeline-generated articles not yet reviewed (see `REVIEW_LOG.md`): **8**
+Pipeline-generated articles not yet reviewed (see `REVIEW_LOG.md`): **9**
 
 ## Next to write
 
@@ -33,7 +33,6 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 
 ### famous-algos
 
-- [ ] `famous-algos-crdts` (P1, concept, fa-distributed): CRDTs: Data Types That Merge Themselves
 - [ ] `famous-algos-leader-election-leases` (P1, concept, fa-distributed): Leases and Fencing Tokens: Safe Leadership
 - [ ] `famous-algos-sliding-window-limits` (P1, concept, fa-networking): Sliding Window Rate Limiting: Logs and Counters
 - [ ] `famous-algos-skip-lists-practice` (P1, concept, fa-storage): Skip Lists in Practice: Redis Sorted Sets
@@ -43,6 +42,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 - [ ] `famous-algos-copy-on-write` (P1, concept, fa-storage): Copy-on-Write: Sharing Until Someone Changes Something
 - [ ] `famous-algos-jpeg-dct` (P1, concept, fa-coding): JPEG: Throwing Away What Your Eyes Ignore
 - [ ] `famous-algos-hmac` (P1, concept, fa-crypto): HMAC: Proving a Message Came From Someone With the Key
+- [ ] `famous-algos-elliptic-curves` (P1, concept, fa-crypto): Elliptic Curve Cryptography: Smaller Keys, Same Security
 
 ### system-design
 
@@ -50,7 +50,6 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 
 ### ml
 
-- [ ] `paper-yolo` (P2, paper, deep-learning): You Only Look Once: Unified, Real-Time Object Detection
 - [ ] `paper-segment-anything` (P2, paper, deep-learning): Segment Anything
 - [ ] `paper-classifier-free-guidance` (P2, paper, generative): Classifier-Free Diffusion Guidance
 - [ ] `paper-dcgan` (P2, paper, generative): Unsupervised Representation Learning with Deep Convolutional GANs
@@ -60,6 +59,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 - [ ] `paper-t5` (P2, paper, transformers-llms): T5: Exploring the Limits of Transfer Learning
 - [ ] `paper-roberta` (P2, paper, transformers-llms): RoBERTa: A Robustly Optimized BERT Pretraining Approach
 - [ ] `paper-mixture-of-experts` (P2, paper, transformers-llms): Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer
+- [ ] `paper-mamba` (P2, paper, transformers-llms): Mamba: Linear-Time Sequence Modeling with Selective State Spaces
 
 ### cs-core
 
@@ -352,7 +352,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 
 </details>
 
-<details><summary>famous-algos: 43 written</summary>
+<details><summary>famous-algos: 44 written</summary>
 
 - [x] `famous-algos-bloom-filter` Bloom Filters: Saying No Without Looking
 - [x] `famous-algos-counting-bloom-cuckoo` Deletable Filters: Counting Bloom and Cuckoo Filters
@@ -369,6 +369,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 - [x] `famous-algos-merkle-trees` Merkle Trees: Proving Data Is Intact With One Hash
 - [x] `famous-algos-raft` Raft: Consensus You Can Actually Understand
 - [x] `famous-algos-paxos` Paxos: The Original Consensus Algorithm
+- [x] `famous-algos-crdts` CRDTs: Data Types That Merge Themselves
 - [x] `famous-algos-tcp-congestion-control` TCP Congestion Control: How the Internet Avoids Gridlock
 - [x] `famous-algos-token-bucket` Token Bucket: Rate Limiting With Room for Bursts
 - [x] `famous-algos-exponential-backoff` Exponential Backoff With Jitter: Retrying Without a Stampede

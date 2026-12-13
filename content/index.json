@@ -1,7 +1,7 @@
 {
- "content_version": "6058dd72a7988ef8",
- "generated_at": "2026-12-11",
- "count": 603,
+ "content_version": "2ff7bd35e6c4ee04",
+ "generated_at": "2026-12-13",
+ "count": 604,
  "subjects": [
   {
    "id": "ml",
@@ -41876,6 +41876,101 @@
    "hash": "028834fd37c7",
    "word_count": 1999,
    "excerpt": "In 1990, computer scientist Leslie Lamport submitted a paper describing distributed consensus disguised as an archaeological report on an ancient parliament on the Greek island of Paxos. Referees thought it was an elaborate joke and asked him to strip the fiction. Lamport refused, and the…"
+  },
+  {
+   "id": "famous-algos-crdts",
+   "kind": "concept",
+   "subject": "famous-algos",
+   "slug": "crdts",
+   "title": "The Data Structures That Merge Themselves",
+   "subtitle": "How distributed nodes edit concurrently and converge on truth without a coordinator or locks",
+   "track": "fa-distributed",
+   "track_order": 12,
+   "priority": "P1",
+   "prerequisites": [
+    "famous-algos-vector-clocks"
+   ],
+   "difficulty": "intermediate",
+   "read_minutes": 9,
+   "topics": [
+    "distributed systems",
+    "concurrency",
+    "crdt",
+    "eventual consistency"
+   ],
+   "glossary": [
+    {
+     "term": "Strong Eventual Consistency",
+     "definition": "A guarantee that replicas that have received the same set of updates are in identical states, without needing coordination round-trips."
+    },
+    {
+     "term": "Join-semilattice",
+     "definition": "A mathematical set equipped with a partial order and a join operator that is commutative, associative, and idempotent."
+    },
+    {
+     "term": "Idempotence",
+     "definition": "A property where applying an operation multiple times produces the exact same result as applying it once."
+    },
+    {
+     "term": "G-Counter",
+     "definition": "A grow-only counter represented as an array of non-decreasing counts per node, merged by taking pairwise maximums."
+    },
+    {
+     "term": "PN-Counter",
+     "definition": "A positive-negative counter that pairs two G-counters to support increments and decrements without losing monotonicity."
+    },
+    {
+     "term": "OR-Set",
+     "definition": "An Observed-Remove Set where each added element gets a unique tag, and deletions only remove tags observed locally so far."
+    },
+    {
+     "term": "Tombstone",
+     "definition": "A marker left behind when an item is deleted to prevent delayed network messages from accidentally resurrecting it."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why must the merge operation of a state-based CRDT be idempotent?",
+     "options": [
+      "To prevent memory overflow when numbers get large",
+      "So duplicated network packets do not change the merged outcome",
+      "To ensure deletes always override inserts",
+      "To force nodes to process updates in strict creation order"
+     ],
+     "answer": 1,
+     "explain": "If merge(x, x) = x, receiving the same update message twice produces the exact same state as receiving it once, making network retries safe."
+    },
+    {
+     "q": "How does a PN-counter handle decrements while preserving monotonic growth?",
+     "options": [
+      "It subtracts directly from the node's main counter slot",
+      "It pairs two grow-only counters, using one for additions and one for subtractions",
+      "It asks a Raft leader to execute a compare-and-swap",
+      "It clears all historical increments on every negative step"
+     ],
+     "answer": 1,
+     "explain": "A PN-counter holds two G-counters: P tracks additions and N tracks subtractions. Both always grow, and the value is P minus N."
+    },
+    {
+     "q": "What is the primary hidden cost of an uncompacted OR-Set or text CRDT?",
+     "options": [
+      "Reads become non-deterministic over time",
+      "Metadata such as tombstones and unique tags accumulates in memory",
+      "Nodes can no longer merge concurrently",
+      "Commutativity fails after a few hundred operations"
+     ],
+     "answer": 1,
+     "explain": "Every deletion leaves behind tombstone metadata or voided tag history. Without garbage collection, memory usage grows indefinitely even if the set is empty."
+    }
+   ],
+   "cover_seed": "crdts",
+   "generated_by": "gemini-gemini-flash-latest",
+   "generated_at": "2026-12-13",
+   "importance_score": 0.88,
+   "path": "famous-algos/crdts.md",
+   "hash": "381cd8c375d9",
+   "word_count": 1981,
+   "excerpt": "Two engineers open the same project document on their laptops while boarding separate flights across the Atlantic. For six hours, with zero internet connection, both type paragraphs, cross out tasks, and reorder bullet points. When their planes touch down and both connect to airport Wi-Fi, their…"
   },
   {
    "id": "famous-algos-tcp-congestion-control",

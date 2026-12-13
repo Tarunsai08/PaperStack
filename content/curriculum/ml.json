@@ -806,8 +806,8 @@
    "prerequisites": [
     "paper-alexnet"
    ],
-   "status": "planned",
-   "written_by": null,
+   "status": "needs_review",
+   "written_by": "pipeline-draft",
    "paper_url": "https://arxiv.org/abs/1506.02640",
    "arxiv_id": "1506.02640",
    "brief": {
