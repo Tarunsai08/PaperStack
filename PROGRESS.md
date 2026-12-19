@@ -11,13 +11,13 @@ Read `HANDOFF.md` first if you are picking this project up.
 |---|---|---|---|---|---|
 | dsa | 158 | 0 | 0 | 158 | 74/74 |
 | cp | 117 | 0 | 0 | 117 | 29/29 |
-| famous-algos | 44 | 0 | 47 | 91 | 32/32 |
+| famous-algos | 45 | 0 | 46 | 91 | 32/32 |
 | system-design | 119 | 0 | 0 | 119 | 60/60 |
 | ml | 87 | 1 | 31 | 119 | 0/0 |
 | cs-core | 79 | 0 | 0 | 79 | 47/47 |
-| **All** | **604** | **1** | **78** | **683** | |
+| **All** | **605** | **1** | **77** | **683** | |
 
-Pipeline-generated articles not yet reviewed (see `REVIEW_LOG.md`): **9**
+Pipeline-generated articles not yet reviewed (see `REVIEW_LOG.md`): **10**
 
 ## Next to write
 
@@ -33,7 +33,6 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 
 ### famous-algos
 
-- [ ] `famous-algos-leader-election-leases` (P1, concept, fa-distributed): Leases and Fencing Tokens: Safe Leadership
 - [ ] `famous-algos-sliding-window-limits` (P1, concept, fa-networking): Sliding Window Rate Limiting: Logs and Counters
 - [ ] `famous-algos-skip-lists-practice` (P1, concept, fa-storage): Skip Lists in Practice: Redis Sorted Sets
 - [ ] `famous-algos-swiss-tables` (P1, concept, fa-storage): The Hash Table You Use Every Day: Open Addressing and Swiss Tables
@@ -43,6 +42,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 - [ ] `famous-algos-jpeg-dct` (P1, concept, fa-coding): JPEG: Throwing Away What Your Eyes Ignore
 - [ ] `famous-algos-hmac` (P1, concept, fa-crypto): HMAC: Proving a Message Came From Someone With the Key
 - [ ] `famous-algos-elliptic-curves` (P1, concept, fa-crypto): Elliptic Curve Cryptography: Smaller Keys, Same Security
+- [ ] `famous-algos-aes-symmetric` (P1, concept, fa-crypto): AES and Symmetric Encryption: The Workhorse
 
 ### system-design
 
@@ -352,7 +352,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 
 </details>
 
-<details><summary>famous-algos: 44 written</summary>
+<details><summary>famous-algos: 45 written</summary>
 
 - [x] `famous-algos-bloom-filter` Bloom Filters: Saying No Without Looking
 - [x] `famous-algos-counting-bloom-cuckoo` Deletable Filters: Counting Bloom and Cuckoo Filters
@@ -370,6 +370,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 - [x] `famous-algos-raft` Raft: Consensus You Can Actually Understand
 - [x] `famous-algos-paxos` Paxos: The Original Consensus Algorithm
 - [x] `famous-algos-crdts` CRDTs: Data Types That Merge Themselves
+- [x] `famous-algos-leader-election-leases` Leases and Fencing Tokens: Safe Leadership
 - [x] `famous-algos-tcp-congestion-control` TCP Congestion Control: How the Internet Avoids Gridlock
 - [x] `famous-algos-token-bucket` Token Bucket: Rate Limiting With Room for Bursts
 - [x] `famous-algos-exponential-backoff` Exponential Backoff With Jitter: Retrying Without a Stampede

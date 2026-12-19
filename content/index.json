@@ -1,7 +1,7 @@
 {
- "content_version": "2ff7bd35e6c4ee04",
- "generated_at": "2026-12-13",
- "count": 604,
+ "content_version": "53b33f0af19926a0",
+ "generated_at": "2026-12-19",
+ "count": 605,
  "subjects": [
   {
    "id": "ml",
@@ -41971,6 +41971,93 @@
    "hash": "381cd8c375d9",
    "word_count": 1981,
    "excerpt": "Two engineers open the same project document on their laptops while boarding separate flights across the Atlantic. For six hours, with zero internet connection, both type paragraphs, cross out tasks, and reorder bullet points. When their planes touch down and both connect to airport Wi-Fi, their…"
+  },
+  {
+   "id": "famous-algos-leader-election-leases",
+   "kind": "concept",
+   "subject": "famous-algos",
+   "slug": "leader-election-leases",
+   "title": "How to Stop a Zombie Leader from Corrupting Storage",
+   "subtitle": "Why time-bound locks fail after GC pauses and how monotonic fencing tokens save your data",
+   "track": "fa-distributed",
+   "track_order": 15,
+   "priority": "P1",
+   "prerequisites": [
+    "famous-algos-raft"
+   ],
+   "difficulty": "intermediate",
+   "read_minutes": 8,
+   "topics": [
+    "distributed systems",
+    "concurrency",
+    "consensus",
+    "storage"
+   ],
+   "glossary": [
+    {
+     "term": "Lease",
+     "definition": "A time-bound lock granted by a coordinator that automatically expires unless refreshed by the holder."
+    },
+    {
+     "term": "Zombie Leader",
+     "definition": "A deposed leader node that continues issuing operational commands because it does not yet know it lost leadership."
+    },
+    {
+     "term": "Fencing Token",
+     "definition": "A strictly monotonically increasing number issued with every lock acquisition, used by downstream storage to reject stale requests."
+    },
+    {
+     "term": "Stop-the-World GC Pause",
+     "definition": "A garbage collection phase that suspends all application execution threads, freezing the process's awareness of time."
+    },
+    {
+     "term": "Clock Drift",
+     "definition": "The variance in ticking speed between independent hardware oscillators, causing physical clocks across servers to diverge."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why is checking 'now() < lease_expiry' on a leader right before issuing a write insufficient?",
+     "options": [
+      "Hardware clocks always run backwards during network partitions",
+      "A GC pause or thread stall can occur between the time check and the write arriving at storage",
+      "Leases cannot be bounded by physical time in distributed algorithms",
+      "Consensus engines do not maintain system time"
+     ],
+     "answer": 1,
+     "explain": "A process can freeze right after checking its clock. By the time the message leaves the network card, the lease has expired and another leader has taken over."
+    },
+    {
+     "q": "What must downstream storage do to enforce a fencing token?",
+     "options": [
+      "Call the consensus cluster via RPC on every incoming write",
+      "Verify that the token matches the current Unix timestamp in seconds",
+      "Track the highest token seen so far and reject any write carrying a strictly smaller token",
+      "Send a cancellation packet to the node that issued the token"
+     ],
+     "answer": 2,
+     "explain": "Storage only needs to remember the highest token it has committed. Any request bearing an older token is immediately rejected as a stale write."
+    },
+    {
+     "q": "How do consensus protocols like Raft or Paxos naturally generate fencing tokens?",
+     "options": [
+      "By generating random 128-bit UUIDs for every heartbeat",
+      "Through monotonically increasing Term numbers or Ballot numbers",
+      "By querying GPS-synchronized atomic clocks on every write",
+      "By counting round-trip TCP handshakes"
+     ],
+     "answer": 1,
+     "explain": "Raft terms and Paxos ballots are strictly increasing counters agreed upon by a quorum, making them natural fencing tokens."
+    }
+   ],
+   "cover_seed": "leader-election-leases",
+   "generated_by": "gemini-gemini-flash-latest",
+   "generated_at": "2026-12-19",
+   "importance_score": 0.88,
+   "path": "famous-algos/leader-election-leases.md",
+   "hash": "708e786fb304",
+   "word_count": 1705,
+   "excerpt": "Your primary database node has just frozen solid during a 45-second Stop-the-World GC Pause. After ten seconds of silence, the cluster assumes the primary is dead, elects a replacement, and begins writing fresh customer payments. Then the old primary wakes up. It has no idea forty-five seconds…"
   },
   {
    "id": "famous-algos-tcp-congestion-control",
