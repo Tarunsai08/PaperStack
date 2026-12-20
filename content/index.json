@@ -1,7 +1,7 @@
 {
- "content_version": "53b33f0af19926a0",
- "generated_at": "2026-12-19",
- "count": 605,
+ "content_version": "5eb8da08651b7671",
+ "generated_at": "2026-12-20",
+ "count": 606,
  "subjects": [
   {
    "id": "ml",
@@ -3545,6 +3545,110 @@
    "hash": "bfc0a02c65b4",
    "word_count": 2701,
    "excerpt": "In 2015, convolutional networks could inspect an image patch and identify a dog or a bicycle in a handful of milliseconds. Yet if you gave that same network a full photograph and asked it to locate every object inside, the system ground to a near halt. The slowdown was not the fault of the deep…"
+  },
+  {
+   "id": "paper-segment-anything",
+   "kind": "paper",
+   "subject": "ml",
+   "slug": "segment-anything",
+   "title": "What If You Could Point at Anything and Cut It Out?",
+   "subtitle": "How Meta's Segment Anything Model turned image segmentation into a promptable foundation task",
+   "track": "deep-learning",
+   "track_order": 20,
+   "prerequisites": [
+    "paper-vit"
+   ],
+   "difficulty": "intermediate",
+   "read_minutes": 12,
+   "topics": [
+    "computer-vision",
+    "segmentation",
+    "transformers",
+    "foundation-models"
+   ],
+   "paper_title": "Segment Anything",
+   "authors": [
+    "Alexander Kirillov",
+    "Eric Mintun",
+    "Nikhila Ravi",
+    "Hanzi Mao",
+    "Chloe Rolland",
+    "Laura Gustafson",
+    "Tete Xiao",
+    "Spencer Whitehead",
+    "Alexander C. Berg",
+    "Wan-Yen Lo",
+    "Piotr Dollár",
+    "Ross Girshick"
+   ],
+   "year": 2023,
+   "venue": "ICCV",
+   "paper_url": "https://arxiv.org/abs/2304.02643",
+   "glossary": [
+    {
+     "term": "Promptable Segmentation",
+     "definition": "The task of returning an accurate binary mask identifying an object when given a prompt such as a point, box, rough mask, or text."
+    },
+    {
+     "term": "Amortized Real-time",
+     "definition": "Running an expensive calculation once so subsequent user queries run almost instantaneously, costing roughly 50 milliseconds each."
+    },
+    {
+     "term": "Ambiguity-Aware Prediction",
+     "definition": "Designing a model to output multiple valid interpretations of an unclear prompt rather than blending them into an unusable average."
+    },
+    {
+     "term": "SA-1B",
+     "definition": "Segment Anything 1-Billion, a dataset containing 11 million licensed images and 1.1 billion automatically generated masks."
+    },
+    {
+     "term": "Data Engine",
+     "definition": "A multi-stage training pipeline where model predictions assist human annotators, who in turn provide data to train a stronger model."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Why did SAM decouple the image encoder from the mask decoder?",
+     "options": [
+      "Vision Transformers cannot process coordinates and pixels together",
+      "To run the heavy image encoder once and run prompt queries in 50 milliseconds inside a browser",
+      "To prevent the network from memorizing specific training labels",
+      "Because joint training causes gradient explosions on high-resolution images"
+     ],
+     "answer": 1,
+     "explain": "Separating the components allows amortized real-time inference: the heavy ViT runs once per image, while the lightweight mask decoder processes user clicks on CPU in roughly 50 ms."
+    },
+    {
+     "q": "How does SAM train on ambiguous prompts like a single point on a shirt?",
+     "options": [
+      "It averages the loss across all three heads against the target mask",
+      "It forces human annotators to label subparts, parts, and wholes for every point",
+      "It computes loss across three candidate masks and backpropagates only the minimum loss",
+      "It discards single-point prompts during training"
+     ],
+     "answer": 2,
+     "explain": "SAM predicts three candidate masks for ambiguous prompts and backpropagates only the minimum loss, allowing each output head to specialize in whole, part, or subpart masks."
+    },
+    {
+     "q": "What was the status of free-form text prompting in the original SAM paper?",
+     "options": [
+      "It was a mature feature that outperformed dedicated text-grounding systems",
+      "It was an exploratory proof-of-concept using CLIP embeddings and remained less reliable than point or box prompts",
+      "It was never implemented or evaluated",
+      "It was restricted exclusively to reading text characters inside road signs"
+     ],
+     "answer": 1,
+     "explain": "Text prompting was an exploratory proof-of-concept aligning CLIP embeddings with SAM, but the authors noted it was brittle compared to geometric prompts."
+    }
+   ],
+   "cover_seed": "segment-anything",
+   "generated_by": "gemini-gemini-flash-latest",
+   "generated_at": "2026-12-20",
+   "importance_score": 0.95,
+   "path": "papers/segment-anything.md",
+   "hash": "9f96531630e3",
+   "word_count": 2732,
+   "excerpt": "For decades, teaching a computer to outline an object required training a separate deep network for every specific target, from lung nodules to road signs. If an object category was not in your training labels, your system acted as if it did not exist. In 2023, Alexander Kirillov and a team of…"
   },
   {
    "id": "paper-lstm",

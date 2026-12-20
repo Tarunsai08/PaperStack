@@ -841,8 +841,8 @@
    "prerequisites": [
     "paper-vit"
    ],
-   "status": "planned",
-   "written_by": null,
+   "status": "written",
+   "written_by": "gemini-gemini-flash-latest",
    "paper_url": "https://arxiv.org/abs/2304.02643",
    "arxiv_id": "2304.02643",
    "brief": {
