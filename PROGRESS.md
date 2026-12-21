@@ -11,11 +11,11 @@ Read `HANDOFF.md` first if you are picking this project up.
 |---|---|---|---|---|---|
 | dsa | 158 | 0 | 0 | 158 | 74/74 |
 | cp | 117 | 0 | 0 | 117 | 29/29 |
-| famous-algos | 45 | 0 | 46 | 91 | 32/32 |
+| famous-algos | 45 | 1 | 45 | 91 | 32/32 |
 | system-design | 119 | 0 | 0 | 119 | 60/60 |
 | ml | 88 | 1 | 30 | 119 | 0/0 |
 | cs-core | 79 | 0 | 0 | 79 | 47/47 |
-| **All** | **606** | **1** | **76** | **683** | |
+| **All** | **606** | **2** | **75** | **683** | |
 
 Pipeline-generated articles not yet reviewed (see `REVIEW_LOG.md`): **11**
 
@@ -33,7 +33,6 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 
 ### famous-algos
 
-- [ ] `famous-algos-sliding-window-limits` (P1, concept, fa-networking): Sliding Window Rate Limiting: Logs and Counters
 - [ ] `famous-algos-skip-lists-practice` (P1, concept, fa-storage): Skip Lists in Practice: Redis Sorted Sets
 - [ ] `famous-algos-swiss-tables` (P1, concept, fa-storage): The Hash Table You Use Every Day: Open Addressing and Swiss Tables
 - [ ] `famous-algos-quadtrees-rtrees` (P1, concept, fa-storage): Quadtrees and R-Trees: Spatial Indexes
@@ -43,6 +42,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 - [ ] `famous-algos-hmac` (P1, concept, fa-crypto): HMAC: Proving a Message Came From Someone With the Key
 - [ ] `famous-algos-elliptic-curves` (P1, concept, fa-crypto): Elliptic Curve Cryptography: Smaller Keys, Same Security
 - [ ] `famous-algos-aes-symmetric` (P1, concept, fa-crypto): AES and Symmetric Encryption: The Workhorse
+- [ ] `famous-algos-pagerank` (P1, concept, fa-search): PageRank: Votes From Important Pages Count More
 
 ### system-design
 
