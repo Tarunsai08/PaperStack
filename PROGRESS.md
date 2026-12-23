@@ -11,11 +11,11 @@ Read `HANDOFF.md` first if you are picking this project up.
 |---|---|---|---|---|---|
 | dsa | 158 | 0 | 0 | 158 | 74/74 |
 | cp | 117 | 0 | 0 | 117 | 29/29 |
-| famous-algos | 45 | 1 | 45 | 91 | 32/32 |
+| famous-algos | 45 | 2 | 44 | 91 | 32/32 |
 | system-design | 119 | 0 | 0 | 119 | 60/60 |
 | ml | 88 | 1 | 30 | 119 | 0/0 |
 | cs-core | 79 | 0 | 0 | 79 | 47/47 |
-| **All** | **606** | **2** | **75** | **683** | |
+| **All** | **606** | **3** | **74** | **683** | |
 
 Pipeline-generated articles not yet reviewed (see `REVIEW_LOG.md`): **11**
 
@@ -33,7 +33,6 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 
 ### famous-algos
 
-- [ ] `famous-algos-skip-lists-practice` (P1, concept, fa-storage): Skip Lists in Practice: Redis Sorted Sets
 - [ ] `famous-algos-swiss-tables` (P1, concept, fa-storage): The Hash Table You Use Every Day: Open Addressing and Swiss Tables
 - [ ] `famous-algos-quadtrees-rtrees` (P1, concept, fa-storage): Quadtrees and R-Trees: Spatial Indexes
 - [ ] `famous-algos-rope-piece-table` (P1, concept, fa-storage): How Text Editors Store Your File: Ropes, Gap Buffers and Piece Tables
@@ -43,6 +42,7 @@ _Nothing ready: every planned entry is waiting on a prerequisite, or the subject
 - [ ] `famous-algos-elliptic-curves` (P1, concept, fa-crypto): Elliptic Curve Cryptography: Smaller Keys, Same Security
 - [ ] `famous-algos-aes-symmetric` (P1, concept, fa-crypto): AES and Symmetric Encryption: The Workhorse
 - [ ] `famous-algos-pagerank` (P1, concept, fa-search): PageRank: Votes From Important Pages Count More
+- [ ] `famous-algos-collaborative-filtering` (P1, concept, fa-search): Collaborative Filtering: People Like You Also Liked
 
 ### system-design
 
