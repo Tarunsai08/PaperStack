@@ -1146,8 +1146,8 @@
    "prerequisites": [
     "dsa-hashing-patterns"
    ],
-   "status": "planned",
-   "written_by": null,
+   "status": "needs_review",
+   "written_by": "pipeline-draft",
    "brief": {
     "key_points": [
      "Chaining vs open addressing",
